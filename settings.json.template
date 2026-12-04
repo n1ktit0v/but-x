@@ -87,7 +87,10 @@
       "username": "user",
       "password": "password",
       "genesis_hash": "000004cf6cc5eec2d2d564fa45c26278ed72014822a601c1ff02cd84d0ef63be",
-      "start_time": 1388901600
+      "start_time": 1388901600,
+      // Base directory is public.
+      "logo": "/img/logo.png",
+      "logo_title": "/img/header-logo.png"
     }
   ],
 
@@ -186,10 +189,11 @@
     "page_description": "42-coin (42) is a hyper-scarce post-quantum aware cryptocurrency with a maximum supply of exactly 42 coins. Scrypt PoW + PoS hybrid explorer with Falcon-512 address support.",
     "page_tags": "crypto, currency, coin, 42-coin, 42, scrypt, PoW, PoS, falcon, post-quantum, explorer",
     // Base directory is public
-    "favicon32": "img/favicon-32.png",
-    "favicon128": "img/favicon-128.png",
-    "favicon180": "img/favicon-180.png",
-    "favicon192": "img/favicon-192.png"
+    "favicons": {
+      "favicon32": "img/favicon-32.png",
+      "favicon128": "img/favicon-128.png",
+      "favicon180": "img/favicon-180.png",
+      "favicon192": "img/favicon-192.png"
     },
     // Panel or others.
     "logo": "/img/logo.png",
@@ -397,7 +401,7 @@
 
   "index_page": {
     "show_panels": true,
-    "show_panels_position": 'top',
+    "show_panels_position": "top",
     "show_nethash_chart": true,
     "show_difficulty_chart": true,
     "page_header": {
@@ -447,7 +451,7 @@
 
   "block_page": {
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -461,7 +465,7 @@
 
   "transaction_page": {
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -479,7 +483,7 @@
 
   "address_page": {
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -506,7 +510,7 @@
 
   "error_page": {
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -522,7 +526,7 @@
   "masternodes_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -541,7 +545,7 @@
   "movement_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -567,7 +571,7 @@
   "network_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -603,7 +607,7 @@
   "richlist_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -638,7 +642,7 @@
   "markets_page": {
     "enabled":                            false,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -710,7 +714,7 @@
   "api_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -847,7 +851,7 @@
   "claim_address_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
