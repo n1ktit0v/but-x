@@ -82,7 +82,7 @@
   // Configures node.js express web framework (read more: https://www.npmjs.com/package/express)
   "webserver": {
     // The base URL of the but-x site. Overwrite for other chains.
-    "url": "https://x.egodcoin.org",
+    "url": "https://x.42-coin.org",
     // Express webserver port.
     "port": 3001,
     // Optional TLS (Transport Layer Security) settings.
@@ -450,9 +450,9 @@
     "show_header_menu": true,
     "info": {
       "description": "",
-      "home_url": "https://egodcoin.org",
-      "whitepaper_url": "https://egodcoin.org/whitepaper.pdf",
-      "whitepaper_title": "Egodcoin Whitepaper",
+      "home_url": "https://42-coin.org",
+      "whitepaper_url": "https://42-coin.org",
+      "whitepaper_title": "42-coin",
       "show_coinbase": true,
       "show_masternode_info": true,
       "show_markets": true,
