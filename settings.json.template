@@ -36,7 +36,8 @@
       "password": "3xp!0reR",
       "database": "explorerdb",
       "address": "localhost",
-      "port": 27017
+      "port": 27017,
+      "enabled": true
     },
     {
       "id": "testnet",
@@ -44,7 +45,8 @@
       "password": "3xpTest3!",
       "database": "explorerdb-testnet",
       "address": "localhost",
-      "port": 27017
+      "port": 27017,
+      "enabled": true
     }
   ],
 
