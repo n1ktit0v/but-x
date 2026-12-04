@@ -195,10 +195,6 @@
       "favicon180": "img/favicon-180.png",
       "favicon192": "img/favicon-192.png"
     },
-    // Panel or others.
-    "logo": "/img/logo.png",
-    // Page title.
-    "logo_title": "/img/header-logo.png",
     "date_time": {
       // 'local', otherwise UTC+-?
       "timezone": "utc",
@@ -294,10 +290,6 @@
           "pos_fill_color": "rgba(173,255,47, 0.2)",
           "ghostrider_line_color": "rgba(153,255,47)",
           "ghostrider_fill_color": "rgba(153,255,47, 0.2)",
-          "yespower_line_color": "rgba(213,255,87)",
-          "yespower_fill_color": "rgba(213,255,87, 0.2)",
-          "lyra2_line_color": "rgba(245,182,66)",
-          "lyra2_fill_color": "rgba(245,182,66, 0.2)",
           "sha256d_line_color": "rgba(66,245,245)",
           "sha256d_fill_color": "rgba(66,245,245, 0.2)",
           "scrypt_line_color": "rgba(66,123,245)",
@@ -318,10 +310,6 @@
           "pos_fill_color": "rgba(173,255,47, 0.2)",
           "ghostrider_line_color": "rgba(153,255,47)",
           "ghostrider_fill_color": "rgba(153,255,47, 0.2)",
-          "yespower_line_color": "rgba(213,255,87)",
-          "yespower_fill_color": "rgba(213,255,87, 0.2)",
-          "lyra2_line_color": "rgba(245,182,66)",
-          "lyra2_fill_color": "rgba(245,182,66, 0.2)",
           "sha256d_line_color": "rgba(66,245,245)",
           "sha256d_fill_color": "rgba(66,245,245, 0.2)",
           "scrypt_line_color": "rgba(66,123,245)",
@@ -763,7 +751,6 @@
       // Extended API.
       // #{address}/ext/#{name}/#{net}
       "ext": {
-        "getblockchaininfo":              { "enabled": true },
         "getmoneysupply":                 { "enabled": true },
         "getdistribution":                { "enabled": true },
         "getaddress":                     { "enabled": true },
