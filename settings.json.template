@@ -24,7 +24,8 @@
     { "id": "PEPEW",  "name": "PEPEPOW",    "symbol": "PEPEW",  "max_supply":   89999999997 },
     { "id": "VKAX",   "name": "Vkax",       "symbol": "VKAX",   "max_supply":   21000000000 },
     { "id": "YERB",   "name": "Yerbas",     "symbol": "YERB",   "max_supply":     420000000 },
-    { "id": "BTC",    "name": "Bitcoin",    "symbol": "BTC",    "max_supply":      21000000 }
+    { "id": "BTC",    "name": "Bitcoin",    "symbol": "BTC",    "max_supply":      21000000 },
+    { "id": "42",     "name": "42-coin",    "symbol": "42",     "max_supply":           42 }
   ],
 
   // list of DBs, first is default
@@ -42,6 +43,14 @@
       "user": "iquidus-testnet",
       "password": "3xpTest3!",
       "database": "explorerdb-testnet",
+      "address": "localhost",
+      "port": 27017
+    },
+    {
+      "id": "42",
+      "user": "iquidus-42",
+      "password": "3xp42!",
+      "database": "explorerdb-42",
       "address": "localhost",
       "port": 27017
     }
@@ -67,6 +76,18 @@
       "password": "123",
       "genesis_hash": "eff0bbe5c1bbe1ef8da54822a18f528d6dc58232990bdb86e0a77ab2814ed12c",
       "start_time": 1652138420
+    },
+    {
+      "id": "42",
+      "coin": "42",
+      "chain": "main",
+      "host": "localhost",
+      // 42-coin wallet RPC port (default: 2121 for 42-coin wallet)
+      "port": 2121,
+      "username": "user",
+      "password": "password",
+      "genesis_hash": "000004cf6cc5eec2d2d564fa45c26278ed72014822a601c1ff02cd84d0ef63be",
+      "start_time": 1388901600
     }
   ],
 
@@ -125,7 +146,7 @@
   },
 
   // TTL cache (time in seconds)
-  "cache" = {
+  "cache": {
     "enabled": true,
     "network_chart":    { "ttl": 120,   "size": 100 },
     "stats":            { "ttl": 120,   "size": 100 },
@@ -161,19 +182,19 @@
     // Valid options: Darkly (until new and lean solution is implemented.)
     "theme": "Darkly",
     // Displayed at the end of the HTML title tag and also in the page header if "shared_pages.page_header.home_link" is set to "title".
-    "page_title": "site.xyz",
-    "page_description": "Secure digital currency and asset storage. Egodcoin supports instant transactions, CPU, GPU, ASIC mining and PoSe Smartnodes.",
-    "page_tags": "crypto, currency, coin, governance, secure, bitcoin, explorer, mining, Ghostrider, Yespower, Lyra2, Sha256d, Scrypt, defi markets",
+    "page_title": "42-coin Explorer",
+    "page_description": "42-coin (42) is a hyper-scarce post-quantum aware cryptocurrency with a maximum supply of exactly 42 coins. Scrypt PoW + PoS hybrid explorer with Falcon-512 address support.",
+    "page_tags": "crypto, currency, coin, 42-coin, 42, scrypt, PoW, PoS, falcon, post-quantum, explorer",
     // Base directory is public
-    "favicon32": "img/logo.svg",
-    "favicon128": "img/logo.svg",
-    "favicon180": "img/logo.svg",
-    "favicon192": "img/logo.svg"
+    "favicon32": "img/favicon-32.png",
+    "favicon128": "img/favicon-128.png",
+    "favicon180": "img/favicon-180.png",
+    "favicon192": "img/favicon-192.png"
     },
     // Panel or others.
-    "logo": "/img/logo.svg",
+    "logo": "/img/logo.png",
     // Page title.
-    "logo_title": "/img/logo.svg",
+    "logo_title": "/img/header-logo.png",
     "date_time": {
       // 'local', otherwise UTC+-?
       "timezone": "utc",
@@ -181,10 +202,10 @@
       "enable_alt_timezone_tooltips": false
     },
     // Number of confirmations before a block or TX can be considered valid.
-    "confirmations": 40,
+    "confirmations": 7,
     // Network difficulty value to display.
     // Valid options are: POW, POS or Hybrid.
-    "difficulty": "POS",
+    "difficulty": "POW",
     // Show network hash rate.
     // If false, the /api/getnetworkhashps and /ext/getsummary endpoints will no longer 
     // return the hash rate, and the network hashrate chart will automatically be disabled.
@@ -324,66 +345,45 @@
       "social_links": [
         {
           "enabled": true,
-          "tooltip_text": "Github miningplanet",
-          "url": "https://www.github.com/miningplanet",
+          "tooltip_text": "42-coin Github",
+          "url": "https://github.com/42-coin",
           "icon": "github",
           "image_path": ""
         },
         {
           "enabled": true,
-          "tooltip_text": "Twitter",
-          "url": "https://twitter.com/Egodcoin",
+          "tooltip_text": "42-coin Twitter/X",
+          "url": "https://x.com/42newchain",
           "icon": "twitter",
           "image_path": ""
         },
         {
           "enabled": true,
-          "tooltip_text": "Discord",
-          "url": "https://www.discord.gg/ggVkvBKZE2",
+          "tooltip_text": "42-coin Discord",
+          "url": "https://discord.gg/ge2gUHy",
           "icon": "discord",
           "image_path": ""
         },
         {
           "enabled": true,
-          "tooltip_text": "Facebook",
-          "url": "https://www.facebook.com/",
-          "icon": "facebook",
-          "image_path": ""
-        },
-        {
-          "enabled": true,
-          "tooltip_text": "Instagram",
-          "url": "https://www.instagram.com",
-          "icon": "instagram",
-          "image_path": ""
-        },
-        {
-          "enabled": true,
-          "tooltip_text": "Youtube",
-          "url": "https://www.youtube.com/channel/UCfh6QxOtiyIiG94y3SACnAg",
-          "icon": "youtube",
-          "image_path": ""
-        },
-        {
-          "enabled": false,
-          "tooltip_text": "Telegram",
-          "url": "https://t.me/Exorofficial",
+          "tooltip_text": "42-coin Telegram",
+          "url": "https://t.me/news42coin",
           "icon": "fab fa-telegram",
           "image_path": ""
         },
         {
-          "enabled": false,
-          "tooltip_text": "Website",
-          "url": "https://egodcoin.org",
+          "enabled": true,
+          "tooltip_text": "42-coin Website",
+          "url": "https://42-coin.org",
           "icon": "home",
           "image_path": ""
         },
         {
           "enabled": false,
-          "tooltip_text": "Coingecko",
-          "url": "https://www.coingecko.com/en/coins/exor",
+          "tooltip_text": "42-coin Coingecko",
+          "url": "https://www.coingecko.com/en/coins/42-coin",
           "icon": "",
-          "image_path": "/img/coingecko.png"
+          "image_path": "/img/coinmarketcap.png"
         }
       ],
       // This is a percentage value and must be a positive number between 1-100
@@ -929,6 +929,26 @@
       "api_cmds": {
         "getdescriptorinfo":              "getdescriptorinfo",
         "deriveaddresses":                "deriveaddresses"
+      }
+    },
+    // falcon: A collection of settings that pertain to post-quantum Falcon-512 scripts and falcon addresses (42-coin)
+    "falcon": {
+      // enabled: Enable/disable falcon script/address support in the explorer (true/false)
+      //          If set to false, bare falcon outputs will be saved without addresses as they require special encoding to reveal the falcon address
+      //          NOTE: Enabling this feature will require a full reindex of the blockchain data to fix any falcon transactions that were previously not displaying addresses
+      "enabled":                        true,
+      // testnet: Set to true when exploring a testnet chain so falcon addresses are encoded with the testnet address version byte (true/false)
+      "testnet":                        false,
+      // reinterpret_p2sh: Reinterpret P2SH (scripthash) addresses as falcon addresses (true/false)
+      //                   The wallet only reports falcon addresses for P2SH outputs when it knows the redeem script, otherwise the raw P2SH address is returned.
+      //                   Since a falcon address carries the same 20-byte payload as its P2SH output (only the version byte differs), the explorer can convert it locally.
+      //                   NOTE: Set to false if the chain contains non-falcon P2SH outputs (e.g. multisig) that must not be relabeled.
+      //                   NOTE: Changing this option will require a full reindex of the blockchain data before previously synced P2SH transactions display falcon addresses
+      "reinterpret_p2sh":               true,
+      // address_version: The base58 version bytes used when encoding falcon addresses (hash160 of the strict falcon script)
+      "address_version": {
+        "mainnet":                      95,
+        "testnet":                      127
       }
     },
     "heavycoin": {
