@@ -131,6 +131,31 @@
     "YERB": { "minfd": 7, "maxfd": 7, "name": "Yerbas", "code": "YERB", "symbol": "YERB" }
   },
 
+  // list of hash algorithms used by the chain (for multi-algo nethash/difficulty charts)
+  "algos": [
+    { "algo": "scrypt",     "type": "gpu" },
+    { "algo": "sha256d",    "type": "asic" },
+    { "algo": "ghostrider", "type": "cpu" }
+  ],
+
+  // list of transaction types reported by the wallet (tx.type is an index into this list)
+  "tx_types": [
+    "TRANSACTION_NORMAL",
+    "TRANSACTION_PROVIDER_REGISTER",
+    "TRANSACTION_PROVIDER_UPDATE_SERVICE",
+    "TRANSACTION_PROVIDER_UPDATE_REGISTRAR",
+    "TRANSACTION_PROVIDER_UPDATE_REVOKE",
+    "TRANSACTION_COINBASE",
+    "TRANSACTION_QUORUM_COMMITMENT",
+    "TRANSACTION_FUTURE",
+    "TRANSACTION_ASSET_REGISTER",
+    "TRANSACTION_ASSET_REISUE"
+  ],
+
+  // Per net settings.
+  "net": {
+  },
+
   // TTL cache (time in seconds)
   "cache": {
     "enabled": true,
@@ -171,6 +196,18 @@
     "page_title": "42-coin Explorer",
     "page_description": "42-coin (42) is a hyper-scarce post-quantum aware cryptocurrency with a maximum supply of exactly 42 coins. Scrypt PoW + PoS hybrid explorer with Falcon-512 address support.",
     "page_tags": "crypto, currency, coin, 42-coin, 42, scrypt, PoW, PoS, falcon, post-quantum, explorer",
+    // Either top or bottom.
+    "links_position": "bottom",
+    "links": [
+      {
+        "enabled": false,
+        "tooltip_text": "42-coin Github",
+        "url": "https://github.com/42-coin",
+        "text": "42-coin Github",
+        "icon": "github",
+        "image_path": ""
+      }
+    ],
     // Base directory is public
     "favicons": {
       "favicon32": "img/favicon-32.png",
@@ -316,6 +353,8 @@
       "footer_height_desktop": "50px",
       "footer_height_tablet": "70px",
       "footer_height_mobile": "70px",
+      // Copyright text displayed in the page footer.
+      "copy_text": "42-coin Explorer",
       // Use either icon or image_path. 1st filled-in value will be used.
       "social_links": [
         {
@@ -371,10 +410,14 @@
   /* Built-in Pages (cannot be disabled) */
 
   "index_page": {
+    "enabled": true,
+    "linked": true,
     "show_panels": true,
     "show_panels_position": "top",
     "show_nethash_chart": true,
     "show_difficulty_chart": true,
+    // Reload interval of the latest transactions table in milliseconds.
+    "refresh_interval": 120000,
     "page_header": {
       // locale.ex_title, locale.ex_description
       "show_img": true,
@@ -399,6 +442,7 @@
     "page_header": {
       "show_img": false,
       "show_title": true,
+      "show_last_updated": true,
       "show_description": true
     },
     "show_header_menu": true,
@@ -632,6 +676,25 @@
     "show_market_select":                 true,
     // exchanges: see lib/markets
     "exchanges": {
+      "max_history": 1000,
+      "max_orders": 500,
+      "max_chart": 10000,
+      "xeggex": {
+        "enabled": false,
+        "trading_pairs": [ ]
+      },
+      "coinex": {
+        "enabled": false,
+        "trading_pairs": [ ]
+      },
+      "finexbox": {
+        "enabled": false,
+        "trading_pairs": [ ]
+      },
+      "tradeogre": {
+        "enabled": false,
+        "trading_pairs": [ ]
+      },
       "exbitron": {
         "enabled": true,
         "trading_pairs": [ ]
@@ -714,10 +777,13 @@
       "hide_asset_api_section":           false,
       "hide_net_api_section":             false,
       "hide_peers_api_section":           false,
+      "hide_linking_section":             false,
       "hide_electrum_api_section":        false,
       // Data by RPC daemon. Might also have been stored in DB or is cached.
       // #{address}/api/#{name}/#{net}
       "rpc": {
+        "getblockchaininfo":              { "enabled": true },
+        "getmininginfo":                  { "enabled": true },
         "getdifficulty":                  { "enabled": true },
         "getconnectioncount":             { "enabled": true },
         "getblockcount":                  { "enabled": true },
@@ -772,8 +838,47 @@
     }
   },
 
+  "assets_page": {
+    "enabled":                            true,
+    "show_panels":                        true,
+    "show_panels_position":               "top",
+    "show_nethash_chart":                 false,
+    "show_difficulty_chart":              false,
+    "page_header": {
+      "show_img":                         true,
+      "show_title":                       true,
+      "show_description":                 true
+    },
+    "show_header_menu":                   true,
+    "assets_table": {
+      "page_length_options":              [ 20, 50, 100, 200 ],
+      "items_per_page":                   20,
+      "max_items":                        20000,
+      "reload_table_seconds":             120
+    }
+  },
+
+  "asset_page": {
+    "enabled":                            true,
+    "show_panels":                        true,
+    "show_panels_position":               "top",
+    "show_nethash_chart":                 false,
+    "show_difficulty_chart":              false,
+    "page_header": {
+      "show_img":                         true,
+      "show_title":                       true,
+      "show_description":                 true
+    },
+    "show_header_menu":                   true,
+    "assettxes_table": {
+      "items_per_page":                   10,
+      "page_length_options":              [ 10, 20, 50, 100, 200 ]
+    }
+  },
+
   "registration_page": {
     "enabled":                            true,
+    "linked":                             true,
     "show_panels":                        true,
     "show_panels_position":               "top",
     "show_nethash_chart":                 false,
@@ -790,6 +895,7 @@
 
   "login_page": {
     "enabled":                            true,
+    "linked":                             true,
     "show_panels":                        true,
     "show_panels_position":               "top",
     "show_nethash_chart":                 false,
@@ -806,6 +912,7 @@
 
   "user_page": {
     "enabled":                            true,
+    "linked":                             true,
     "show_panels":                        true,
     "show_panels_position":               "top",
     "show_nethash_chart":                 false,

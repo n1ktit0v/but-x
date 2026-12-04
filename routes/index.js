@@ -23,7 +23,7 @@ networks.forEach( function(net, index) {
   if (fs.existsSync(file)) {
     customHash[net] = get_file_timestamp(file)
   } else {
-    console.warn("Custom CSS for net '%s' not found.", net)
+    debug("Custom CSS for net '%s' not found.", net)
   }
 })
 
