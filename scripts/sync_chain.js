@@ -9,6 +9,25 @@ const assetutil = require('../lib/functions/assetutil')
 const db = require('../lib/database')
 const util = require('./syncutil')
 
+function falcon_enabled() {
+  const falcon = settings.blockchain_specific.falcon
+  return falcon != null && falcon.enabled == true
+}
+
+function reinterpretP2SHAsFalcon(scriptPubKey) {
+  const falcon = settings.blockchain_specific.falcon
+  return falcon_enabled() && falcon.reinterpret_p2sh == true && scriptPubKey.type == 'scripthash'
+}
+
+function mapP2SHToFalcon(scriptPubKey, address_list) {
+  if (reinterpretP2SHAsFalcon(scriptPubKey) && address_list != null)
+    return address_list.map(function(address) {
+      return Array.isArray(address) ? address.map(db.lib.falcon_address_from_p2sh) : db.lib.falcon_address_from_p2sh(address)
+    })
+
+  return address_list
+}
+
 util.check_net_missing(process.argv)
 
 const net = process.argv[2]
@@ -972,8 +991,10 @@ function prepare_vout(net=settings.getDefaultNet(), vout, txid, vin, cb) {
 
   db.lib.syncLoop(vout.length, function (loop) {
     var i = loop.iteration();
+    // check if the output is a strict falcon script (bare falcon outputs are reported as nonstandard by the wallet)
+    const falcon_script = falcon_enabled() && db.lib.is_falcon_script(vout[i].scriptPubKey.hex)
     // make sure vout has an address
-    if (vout[i].scriptPubKey.type != 'nonstandard' && vout[i].scriptPubKey.type != 'nulldata') {
+    if (falcon_script || (vout[i].scriptPubKey.type != 'nonstandard' && vout[i].scriptPubKey.type != 'nulldata')) {
       var address_list = vout[i].scriptPubKey.addresses;
       // check if there are one or more addresses in the vout
       if (address_list == null || address_list.length == 0) {
@@ -981,8 +1002,19 @@ function prepare_vout(net=settings.getDefaultNet(), vout, txid, vin, cb) {
         // check if there is a single address defined
         if (vout[i].scriptPubKey.address == null) {
           // no single address defined
+          // check if the output is a strict falcon script
+          if (falcon_script) {
+            // derive the falcon address from the script and mark this tx as falcon
+            tx_type = 'falcon';
+            // process vout addresses
+            processVoutAddresses(vout[i], [db.lib.falcon_address_from_script(vout[i].scriptPubKey.hex)], vout[i].value, arr_vout, function(vout_array) {
+              // save updated array
+              arr_vout = vout_array;
+              // move to next vout
+              loop.next();
+            });
           // check if bitcoin features are enabled
-          if (settings.blockchain_specific.bitcoin.enabled == true) {
+          } else if (settings.blockchain_specific.bitcoin.enabled == true) {
             // assume the asm value is a P2PK (Pay To Pubkey) public key that should be encoded as a P2PKH (Pay To Pubkey Hash) address
             encodeP2PKaddress(vout[i].scriptPubKey.asm, function(p2pkh_address) {
               // check if the address was encoded properly
@@ -1017,13 +1049,13 @@ function prepare_vout(net=settings.getDefaultNet(), vout, txid, vin, cb) {
             })
           }
         } else {
-          processVoutAddresses(vout[i], [vout[i].scriptPubKey.address], vout[i].value, arr_vout, function(vout_array) {
+          processVoutAddresses(vout[i], mapP2SHToFalcon(vout[i].scriptPubKey, [vout[i].scriptPubKey.address]), vout[i].value, arr_vout, function(vout_array) {
             arr_vout = vout_array
             loop.next()
           })
         }
       } else {
-        processVoutAddresses(vout[i], address_list, vout[i].value, arr_vout, function(vout_array) {
+        processVoutAddresses(vout[i], mapP2SHToFalcon(vout[i].scriptPubKey, address_list), vout[i].value, arr_vout, function(vout_array) {
           arr_vout = vout_array
           loop.next()
         })
@@ -1108,13 +1140,33 @@ function get_input_addresses(net=settings.getDefaultNet(), input, vout, cb) {
                 // extract the address
                 new_address = new_address[0]
               }
+
+              // reinterpret P2SH addresses as falcon addresses when enabled
+              if (reinterpretP2SHAsFalcon(tx.vout[i].scriptPubKey))
+                new_address = db.lib.falcon_address_from_p2sh(new_address)
+
               addresses.push({hash: new_address, amount: tx.vout[i].value})
               loop.break(true)
               loop.next()
             } else {
               // no addresses defined
+              // check if falcon features are enabled and the output is a strict falcon script
+              if (falcon_enabled() && db.lib.is_falcon_script(tx.vout[i].scriptPubKey.hex)) {
+                // derive the falcon address from the script and mark this tx as falcon
+                const falcon_address = db.lib.falcon_address_from_script(tx.vout[i].scriptPubKey.hex)
+                tx_type = 'falcon';
+
+                datautil.is_unique(addresses, falcon_address, 'hash', function(unique, index) {
+                  if (unique == true)
+                    addresses.push({hash: falcon_address, amount: tx.vout[i].value});
+                  else
+                    addresses[index].amount = addresses[index].amount + tx.vout[i].value;
+
+                  loop.break(true);
+                  loop.next();
+                });
               // check if bitcoin features are enabled
-              if (settings.blockchain_specific.bitcoin.enabled == true) {
+              } else if (settings.blockchain_specific.bitcoin.enabled == true) {
                 // assume the asm value is a P2PK (Pay To Pubkey) public key that should be encoded as a P2PKH (Pay To Pubkey Hash) address
                 db.lib.encodeP2PKaddress(tx.vout[i].scriptPubKey.asm, function(p2pkh_address) {
                   // check if the address was encoded properly

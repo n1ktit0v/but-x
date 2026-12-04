@@ -24,7 +24,8 @@
     { "id": "PEPEW",  "name": "PEPEPOW",    "symbol": "PEPEW",  "max_supply":   89999999997 },
     { "id": "VKAX",   "name": "Vkax",       "symbol": "VKAX",   "max_supply":   21000000000 },
     { "id": "YERB",   "name": "Yerbas",     "symbol": "YERB",   "max_supply":     420000000 },
-    { "id": "BTC",    "name": "Bitcoin",    "symbol": "BTC",    "max_supply":      21000000 }
+    { "id": "BTC",    "name": "Bitcoin",    "symbol": "BTC",    "max_supply":      21000000 },
+    { "id": "42",     "name": "42-coin",    "symbol": "42",     "max_supply":           42 }
   ],
 
   // list of DBs, first is default
@@ -35,7 +36,8 @@
       "password": "3xp!0reR",
       "database": "explorerdb",
       "address": "localhost",
-      "port": 27017
+      "port": 27017,
+      "enabled": true
     },
     {
       "id": "testnet",
@@ -43,7 +45,8 @@
       "password": "3xpTest3!",
       "database": "explorerdb-testnet",
       "address": "localhost",
-      "port": 27017
+      "port": 27017,
+      "enabled": true
     }
   ],
 
@@ -51,12 +54,18 @@
   "wallets": [
     {
       "id": "mainnet",
+      "coin": "42",
       "chain": "main",
       "host": "localhost",
-      "port": 15998,
-      "username": "rrr59AKrh3hdfgfgf",
-      "genesis_hash": "7e2489e3e792e445b485550840504179897ae3f501ef81dc4a53a6716a323175",
-      "start_time": 1675905317
+      // 42-coin wallet RPC port (default: 2121 for 42-coin wallet)
+      "port": 2121,
+      "username": "user",
+      "password": "password",
+      "genesis_hash": "000004cf6cc5eec2d2d564fa45c26278ed72014822a601c1ff02cd84d0ef63be",
+      "start_time": 1388901600,
+      // Base directory is public.
+      "logo": "/img/logo.png",
+      "logo_title": "/img/header-logo.png"
     },
     {
       "id": "testnet",
@@ -73,7 +82,7 @@
   // Configures node.js express web framework (read more: https://www.npmjs.com/package/express)
   "webserver": {
     // The base URL of the but-x site. Overwrite for other chains.
-    "url": "https://x.egodcoin.org",
+    "url": "https://x.42-coin.org",
     // Express webserver port.
     "port": 3001,
     // Optional TLS (Transport Layer Security) settings.
@@ -124,8 +133,33 @@
     "YERB": { "minfd": 7, "maxfd": 7, "name": "Yerbas", "code": "YERB", "symbol": "YERB" }
   },
 
+  // list of hash algorithms used by the chain (for multi-algo nethash/difficulty charts)
+  "algos": [
+    { "algo": "scrypt",     "type": "gpu" },
+    { "algo": "sha256d",    "type": "asic" },
+    { "algo": "ghostrider", "type": "cpu" }
+  ],
+
+  // list of transaction types reported by the wallet (tx.type is an index into this list)
+  "tx_types": [
+    "TRANSACTION_NORMAL",
+    "TRANSACTION_PROVIDER_REGISTER",
+    "TRANSACTION_PROVIDER_UPDATE_SERVICE",
+    "TRANSACTION_PROVIDER_UPDATE_REGISTRAR",
+    "TRANSACTION_PROVIDER_UPDATE_REVOKE",
+    "TRANSACTION_COINBASE",
+    "TRANSACTION_QUORUM_COMMITMENT",
+    "TRANSACTION_FUTURE",
+    "TRANSACTION_ASSET_REGISTER",
+    "TRANSACTION_ASSET_REISUE"
+  ],
+
+  // Per net settings.
+  "net": {
+  },
+
   // TTL cache (time in seconds)
-  "cache" = {
+  "cache": {
     "enabled": true,
     "network_chart":    { "ttl": 120,   "size": 100 },
     "stats":            { "ttl": 120,   "size": 100 },
@@ -161,19 +195,28 @@
     // Valid options: Darkly (until new and lean solution is implemented.)
     "theme": "Darkly",
     // Displayed at the end of the HTML title tag and also in the page header if "shared_pages.page_header.home_link" is set to "title".
-    "page_title": "site.xyz",
-    "page_description": "Secure digital currency and asset storage. Egodcoin supports instant transactions, CPU, GPU, ASIC mining and PoSe Smartnodes.",
-    "page_tags": "crypto, currency, coin, governance, secure, bitcoin, explorer, mining, Ghostrider, Yespower, Lyra2, Sha256d, Scrypt, defi markets",
+    "page_title": "42-coin Explorer",
+    "page_description": "42-coin (42) is a hyper-scarce post-quantum aware cryptocurrency with a maximum supply of exactly 42 coins. Scrypt PoW + PoS hybrid explorer with Falcon-512 address support.",
+    "page_tags": "crypto, currency, coin, 42-coin, 42, scrypt, PoW, PoS, falcon, post-quantum, explorer",
+    // Either top or bottom.
+    "links_position": "bottom",
+    "links": [
+      {
+        "enabled": false,
+        "tooltip_text": "42-coin Github",
+        "url": "https://github.com/42-coin",
+        "text": "42-coin Github",
+        "icon": "github",
+        "image_path": ""
+      }
+    ],
     // Base directory is public
-    "favicon32": "img/logo.svg",
-    "favicon128": "img/logo.svg",
-    "favicon180": "img/logo.svg",
-    "favicon192": "img/logo.svg"
+    "favicons": {
+      "favicon32": "img/favicon-32.png",
+      "favicon128": "img/favicon-128.png",
+      "favicon180": "img/favicon-180.png",
+      "favicon192": "img/favicon-192.png"
     },
-    // Panel or others.
-    "logo": "/img/logo.svg",
-    // Page title.
-    "logo_title": "/img/logo.svg",
     "date_time": {
       // 'local', otherwise UTC+-?
       "timezone": "utc",
@@ -181,10 +224,10 @@
       "enable_alt_timezone_tooltips": false
     },
     // Number of confirmations before a block or TX can be considered valid.
-    "confirmations": 40,
+    "confirmations": 7,
     // Network difficulty value to display.
     // Valid options are: POW, POS or Hybrid.
-    "difficulty": "POS",
+    "difficulty": "POW",
     // Show network hash rate.
     // If false, the /api/getnetworkhashps and /ext/getsummary endpoints will no longer 
     // return the hash rate, and the network hashrate chart will automatically be disabled.
@@ -269,10 +312,6 @@
           "pos_fill_color": "rgba(173,255,47, 0.2)",
           "ghostrider_line_color": "rgba(153,255,47)",
           "ghostrider_fill_color": "rgba(153,255,47, 0.2)",
-          "yespower_line_color": "rgba(213,255,87)",
-          "yespower_fill_color": "rgba(213,255,87, 0.2)",
-          "lyra2_line_color": "rgba(245,182,66)",
-          "lyra2_fill_color": "rgba(245,182,66, 0.2)",
           "sha256d_line_color": "rgba(66,245,245)",
           "sha256d_fill_color": "rgba(66,245,245, 0.2)",
           "scrypt_line_color": "rgba(66,123,245)",
@@ -293,10 +332,6 @@
           "pos_fill_color": "rgba(173,255,47, 0.2)",
           "ghostrider_line_color": "rgba(153,255,47)",
           "ghostrider_fill_color": "rgba(153,255,47, 0.2)",
-          "yespower_line_color": "rgba(213,255,87)",
-          "yespower_fill_color": "rgba(213,255,87, 0.2)",
-          "lyra2_line_color": "rgba(245,182,66)",
-          "lyra2_fill_color": "rgba(245,182,66, 0.2)",
           "sha256d_line_color": "rgba(66,245,245)",
           "sha256d_fill_color": "rgba(66,245,245, 0.2)",
           "scrypt_line_color": "rgba(66,123,245)",
@@ -320,70 +355,51 @@
       "footer_height_desktop": "50px",
       "footer_height_tablet": "70px",
       "footer_height_mobile": "70px",
+      // Copyright text displayed in the page footer.
+      "copy_text": "42-coin Explorer",
       // Use either icon or image_path. 1st filled-in value will be used.
       "social_links": [
         {
           "enabled": true,
-          "tooltip_text": "Github miningplanet",
-          "url": "https://www.github.com/miningplanet",
+          "tooltip_text": "42-coin Github",
+          "url": "https://github.com/42-coin",
           "icon": "github",
           "image_path": ""
         },
         {
           "enabled": true,
-          "tooltip_text": "Twitter",
-          "url": "https://twitter.com/Egodcoin",
+          "tooltip_text": "42-coin Twitter/X",
+          "url": "https://x.com/42newchain",
           "icon": "twitter",
           "image_path": ""
         },
         {
           "enabled": true,
-          "tooltip_text": "Discord",
-          "url": "https://www.discord.gg/ggVkvBKZE2",
+          "tooltip_text": "42-coin Discord",
+          "url": "https://discord.gg/ge2gUHy",
           "icon": "discord",
           "image_path": ""
         },
         {
           "enabled": true,
-          "tooltip_text": "Facebook",
-          "url": "https://www.facebook.com/",
-          "icon": "facebook",
-          "image_path": ""
-        },
-        {
-          "enabled": true,
-          "tooltip_text": "Instagram",
-          "url": "https://www.instagram.com",
-          "icon": "instagram",
-          "image_path": ""
-        },
-        {
-          "enabled": true,
-          "tooltip_text": "Youtube",
-          "url": "https://www.youtube.com/channel/UCfh6QxOtiyIiG94y3SACnAg",
-          "icon": "youtube",
-          "image_path": ""
-        },
-        {
-          "enabled": false,
-          "tooltip_text": "Telegram",
-          "url": "https://t.me/Exorofficial",
+          "tooltip_text": "42-coin Telegram",
+          "url": "https://t.me/news42coin",
           "icon": "fab fa-telegram",
           "image_path": ""
         },
         {
-          "enabled": false,
-          "tooltip_text": "Website",
-          "url": "https://egodcoin.org",
+          "enabled": true,
+          "tooltip_text": "42-coin Website",
+          "url": "https://42-coin.org",
           "icon": "home",
           "image_path": ""
         },
         {
           "enabled": false,
-          "tooltip_text": "Coingecko",
-          "url": "https://www.coingecko.com/en/coins/exor",
+          "tooltip_text": "42-coin Coingecko",
+          "url": "https://www.coingecko.com/en/coins/42-coin",
           "icon": "",
-          "image_path": "/img/coingecko.png"
+          "image_path": "/img/coinmarketcap.png"
         }
       ],
       // This is a percentage value and must be a positive number between 1-100
@@ -396,10 +412,14 @@
   /* Built-in Pages (cannot be disabled) */
 
   "index_page": {
+    "enabled": true,
+    "linked": true,
     "show_panels": true,
-    "show_panels_position": 'top',
+    "show_panels_position": "top",
     "show_nethash_chart": true,
     "show_difficulty_chart": true,
+    // Reload interval of the latest transactions table in milliseconds.
+    "refresh_interval": 120000,
     "page_header": {
       // locale.ex_title, locale.ex_description
       "show_img": true,
@@ -424,14 +444,15 @@
     "page_header": {
       "show_img": false,
       "show_title": true,
+      "show_last_updated": true,
       "show_description": true
     },
     "show_header_menu": true,
     "info": {
       "description": "",
-      "home_url": "https://egodcoin.org",
-      "whitepaper_url": "https://egodcoin.org/whitepaper.pdf",
-      "whitepaper_title": "Egodcoin Whitepaper",
+      "home_url": "https://42-coin.org",
+      "whitepaper_url": "https://42-coin.org",
+      "whitepaper_title": "42-coin",
       "show_coinbase": true,
       "show_masternode_info": true,
       "show_markets": true,
@@ -447,7 +468,7 @@
 
   "block_page": {
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -461,7 +482,7 @@
 
   "transaction_page": {
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -479,7 +500,7 @@
 
   "address_page": {
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -506,7 +527,7 @@
 
   "error_page": {
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -522,7 +543,7 @@
   "masternodes_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -541,7 +562,7 @@
   "movement_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -567,7 +588,7 @@
   "network_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -603,7 +624,7 @@
   "richlist_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -638,7 +659,7 @@
   "markets_page": {
     "enabled":                            false,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -657,6 +678,25 @@
     "show_market_select":                 true,
     // exchanges: see lib/markets
     "exchanges": {
+      "max_history": 1000,
+      "max_orders": 500,
+      "max_chart": 10000,
+      "xeggex": {
+        "enabled": false,
+        "trading_pairs": [ ]
+      },
+      "coinex": {
+        "enabled": false,
+        "trading_pairs": [ ]
+      },
+      "finexbox": {
+        "enabled": false,
+        "trading_pairs": [ ]
+      },
+      "tradeogre": {
+        "enabled": false,
+        "trading_pairs": [ ]
+      },
       "exbitron": {
         "enabled": true,
         "trading_pairs": [ ]
@@ -710,7 +750,7 @@
   "api_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -739,10 +779,13 @@
       "hide_asset_api_section":           false,
       "hide_net_api_section":             false,
       "hide_peers_api_section":           false,
+      "hide_linking_section":             false,
       "hide_electrum_api_section":        false,
       // Data by RPC daemon. Might also have been stored in DB or is cached.
       // #{address}/api/#{name}/#{net}
       "rpc": {
+        "getblockchaininfo":              { "enabled": true },
+        "getmininginfo":                  { "enabled": true },
         "getdifficulty":                  { "enabled": true },
         "getconnectioncount":             { "enabled": true },
         "getblockcount":                  { "enabled": true },
@@ -759,7 +802,6 @@
       // Extended API.
       // #{address}/ext/#{name}/#{net}
       "ext": {
-        "getblockchaininfo":              { "enabled": true },
         "getmoneysupply":                 { "enabled": true },
         "getdistribution":                { "enabled": true },
         "getaddress":                     { "enabled": true },
@@ -798,8 +840,47 @@
     }
   },
 
+  "assets_page": {
+    "enabled":                            true,
+    "show_panels":                        true,
+    "show_panels_position":               "top",
+    "show_nethash_chart":                 false,
+    "show_difficulty_chart":              false,
+    "page_header": {
+      "show_img":                         true,
+      "show_title":                       true,
+      "show_description":                 true
+    },
+    "show_header_menu":                   true,
+    "assets_table": {
+      "page_length_options":              [ 20, 50, 100, 200 ],
+      "items_per_page":                   20,
+      "max_items":                        20000,
+      "reload_table_seconds":             120
+    }
+  },
+
+  "asset_page": {
+    "enabled":                            true,
+    "show_panels":                        true,
+    "show_panels_position":               "top",
+    "show_nethash_chart":                 false,
+    "show_difficulty_chart":              false,
+    "page_header": {
+      "show_img":                         true,
+      "show_title":                       true,
+      "show_description":                 true
+    },
+    "show_header_menu":                   true,
+    "assettxes_table": {
+      "items_per_page":                   10,
+      "page_length_options":              [ 10, 20, 50, 100, 200 ]
+    }
+  },
+
   "registration_page": {
     "enabled":                            true,
+    "linked":                             true,
     "show_panels":                        true,
     "show_panels_position":               "top",
     "show_nethash_chart":                 false,
@@ -816,6 +897,7 @@
 
   "login_page": {
     "enabled":                            true,
+    "linked":                             true,
     "show_panels":                        true,
     "show_panels_position":               "top",
     "show_nethash_chart":                 false,
@@ -832,6 +914,7 @@
 
   "user_page": {
     "enabled":                            true,
+    "linked":                             true,
     "show_panels":                        true,
     "show_panels_position":               "top",
     "show_nethash_chart":                 false,
@@ -847,7 +930,7 @@
   "claim_address_page": {
     "enabled":                            true,
     "show_panels":                        false,
-    "show_panels_position":               'top',
+    "show_panels_position": "top",
     "show_nethash_chart":                 false,
     "show_difficulty_chart":              false,
     "page_header": {
@@ -929,6 +1012,26 @@
       "api_cmds": {
         "getdescriptorinfo":              "getdescriptorinfo",
         "deriveaddresses":                "deriveaddresses"
+      }
+    },
+    // falcon: A collection of settings that pertain to post-quantum Falcon-512 scripts and falcon addresses (42-coin)
+    "falcon": {
+      // enabled: Enable/disable falcon script/address support in the explorer (true/false)
+      //          If set to false, bare falcon outputs will be saved without addresses as they require special encoding to reveal the falcon address
+      //          NOTE: Enabling this feature will require a full reindex of the blockchain data to fix any falcon transactions that were previously not displaying addresses
+      "enabled":                        true,
+      // testnet: Set to true when exploring a testnet chain so falcon addresses are encoded with the testnet address version byte (true/false)
+      "testnet":                        false,
+      // reinterpret_p2sh: Reinterpret P2SH (scripthash) addresses as falcon addresses (true/false)
+      //                   The wallet only reports falcon addresses for P2SH outputs when it knows the redeem script, otherwise the raw P2SH address is returned.
+      //                   Since a falcon address carries the same 20-byte payload as its P2SH output (only the version byte differs), the explorer can convert it locally.
+      //                   NOTE: Set to false if the chain contains non-falcon P2SH outputs (e.g. multisig) that must not be relabeled.
+      //                   NOTE: Changing this option will require a full reindex of the blockchain data before previously synced P2SH transactions display falcon addresses
+      "reinterpret_p2sh":               true,
+      // address_version: The base58 version bytes used when encoding falcon addresses (hash160 of the strict falcon script)
+      "address_version": {
+        "mainnet":                      95,
+        "testnet":                      127
       }
     },
     "heavycoin": {
